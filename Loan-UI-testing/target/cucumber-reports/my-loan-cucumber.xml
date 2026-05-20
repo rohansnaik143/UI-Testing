@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="15.998" tests="1" skipped="0" failures="0" errors="0">
+<testcase classname="Loan Amount Validation From Feature File" name="Verify valid loan foreclosure - Example #1.1" time="15.811">
+<system-out><![CDATA[
+Given User launches banking application.....................................passed
+And User logs into application with email "rohansnaik2004@gmail.com" and password "$Naik@123".passed
+And User navigates to Loan page.............................................passed
+When User creates loan with following data..................................passed
+And User forecloses the created loan........................................passed
+Then "Payment processed successfully!" foreclosure message should display...passed
+]]></system-out>
+</testcase>
+</testsuite>
