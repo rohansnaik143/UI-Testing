@@ -85,6 +85,12 @@ public class LoanPage {
     By tenureValidationMessage =
             By.xpath("//div[contains(@class,'lam-alert-error')]");
 
+    By approvedLoanStatus =
+            By.xpath("//div[contains(@class,'loan-status') and text()='approved']");
+
+    By rejectedLoanStatus =
+            By.xpath("//div[contains(@class,'loan-status') and text()='rejected']");
+
 
     // Methods
     public void SelectLoanType(String loanType) {
@@ -634,12 +640,72 @@ public class LoanPage {
 
         return amountInput.getAttribute("value");
     }
+
+    public String GetLoanApprovalStatus() {
+
+        try {
+
+            WebDriverWait statusWait =
+                    new WebDriverWait(driver, Duration.ofSeconds(20));
+
+            // Check APPROVED first
+
+            List<WebElement> approvedList =
+                    statusWait.until(driver ->
+                            driver.findElements(approvedLoanStatus)
+                    );
+            System.out.println("Outside For");
+            for(WebElement approved : approvedList) {
+
+//                if(approved.isDisplayed()) {
+
+                    String status =
+                            approved.getText().trim();
+
+                    System.out.println("Loan Status : " + status);
+
+                    return status;
+                }
+
+
+            // Check REJECTED
+
+            List<WebElement> rejectedList =
+                    driver.findElements(rejectedLoanStatus);
+
+            for(WebElement rejected : rejectedList) {
+
+                if(rejected.isDisplayed()) {
+
+                    String status =
+                            rejected.getText().trim();
+
+                    System.out.println("Loan Status : " + status);
+
+                    return status;
+                }
+            }
+
+            return "";
+
+        } catch (Exception e) {
+
+            System.out.println(
+                    "Loan Status Not Found : " + e.getMessage()
+            );
+
+            return "";
+        }
+    }
+
+
     public String getToastMessage() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         WebElement toast = wait.until(ExpectedConditions.visibilityOfElementLocated(successToast));
 
         return toast.getText();
     }
+
 
 }
 

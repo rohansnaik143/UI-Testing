@@ -471,6 +471,31 @@ public class LoanStepDefinition {
         );
     }
 
+
+    @Then("Loan should be approved")
+    public void loan_should_be_approved() {
+
+        String actualStatus =
+                loanPage.GetLoanApprovalStatus();
+
+        Assert.assertEquals(
+                actualStatus,
+                "APPROVED"
+        );
+    }
+
+    @Then("Loan should be rejected")
+    public void loan_should_be_rejected() {
+
+        String actualStatus =
+                loanPage.GetLoanApprovalStatus();
+
+        Assert.assertEquals(
+                actualStatus,
+                "REJECTED"
+        );
+    }
+
     @And("User pays EMI with following data")
     public void user_pays_emi_with_following_data(
             DataTable dataTable
@@ -498,26 +523,19 @@ public class LoanStepDefinition {
     }
 
     @Then("{string} payment message should display")
-    public void payment_message_should_display(
-            String expectedMessage
-    ) {
+    public void payment_message_should_display(String expectedMessage) {
 
-        emiPage =
-                new EmiPage(driver);
+        emiPage = new EmiPage(driver);
 
         String actualMessage =
                 emiPage.GetPaymentMessage();
 
-        System.out.println(
-                "Actual Payment Message : "
-                        + actualMessage
-        );
+        System.out.println("Actual Payment Message : " + actualMessage);
 
         Assert.assertTrue(
                 actualMessage.toLowerCase()
-                        .contains(
-                                expectedMessage.toLowerCase()
-                        )
+                        .contains(expectedMessage.toLowerCase()),
+                "Expected: " + expectedMessage + " but found: " + actualMessage
         );
     }
 
@@ -571,8 +589,5 @@ public class LoanStepDefinition {
     }
 
     // ================= END FORECLOSURE STEPS =================
-
-
-
 }
 

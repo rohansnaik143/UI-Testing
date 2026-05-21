@@ -16,8 +16,8 @@ import io.cucumber.testng.CucumberOptions;
                 "junit:target/cucumber-reports/my-loan-cucumber.xml"
         },
         monochrome = true,
-        publish = true,
-        tags = "@TC_FORE_001"
+        publish = false,
+       tags = "@home"
 )
 public class MyLoanTestRunner extends AbstractTestNGCucumberTests {
 }

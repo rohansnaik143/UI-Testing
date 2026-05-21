@@ -2,7 +2,7 @@ Feature: Loan Application Validation
 
   Background:
     Given User launches banking application
-    And User logs into application with email "sahanasoudri@gmail.com" and password "Pass@123"
+    And User logs into application with email "rohansafenet123@gmail.com" and password "Rohan@123"
     And User navigates to Loan page
 
   @LoanValidation
@@ -22,7 +22,7 @@ Feature: Loan Application Validation
 
     Then Apply Loan button should be enabled
 
-
+  @Loan
   Scenario: Verify user can apply for Personal Loan
 
     When User clicks Apply Loan button
@@ -30,7 +30,7 @@ Feature: Loan Application Validation
       | LoanType | Amount | Tenure | Income  | Liabilities |
       | Personal | 500000 | 24     | 1500000 | 10000       |
     And User clicks Submit Loan button
-    Then Loan application submitted successfully
+    Then Loan should be approved
 
   @LiabilityValidation
   Scenario: Verify liabilities auto populate from active EMI

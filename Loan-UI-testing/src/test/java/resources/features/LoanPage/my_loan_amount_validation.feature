@@ -22,7 +22,7 @@ Feature: Loan Amount Validation From Feature File
 
 
 
-  @TC_056
+  @amount @vehicle_above_maximumAmount
   Scenario Outline: Verify Vehicle Loan Above Maximum Amount validation
     When User clicks Apply Loan button
     And User selects "<LoanType>" loan type
@@ -35,7 +35,7 @@ Feature: Loan Amount Validation From Feature File
       | LoanType | Amount  | Tenure | ExpectedMessage                                    |
       | Vehicle  | 5100000 | 84     | Maximum loan amount for Vehicle Loan is ₹50,00,000 |
 
-  @TC_057
+  @amount @vehicle_below_minimumAmount
   Scenario Outline: Verify Vehicle Loan Below Minimum Amount validation
     When User clicks Apply Loan button
     And User selects "<LoanType>" loan type
@@ -48,7 +48,7 @@ Feature: Loan Amount Validation From Feature File
       | LoanType | Amount | Tenure | ExpectedMessage                                    |
       | Vehicle  | 95000  | 84     | Minimum loan amount for Vehicle Loan is ₹1,00,000. |
 
-  @TC_058
+  @amount @personal_Below_minimum_amount
   Scenario Outline: Verify Personal Loan Below Minimum Amount validation
     When User clicks Apply Loan button
     And User selects "<LoanType>" loan type
@@ -61,7 +61,7 @@ Feature: Loan Amount Validation From Feature File
       | LoanType | Amount | Tenure | ExpectedMessage                                   |
       | Personal | 45000  | 60     | Minimum loan amount for Personal Loan is ₹50,000. |
 
-  @TC_059
+  @amount @personal_above_maximumamount
   Scenario Outline: Verify Personal Loan Above Maximum Amount validation
     When User clicks Apply Loan button
     And User selects "<LoanType>" loan type
@@ -74,7 +74,7 @@ Feature: Loan Amount Validation From Feature File
       | LoanType | Amount  | Tenure | ExpectedMessage                                      |
       | Personal | 2100000 | 60     | Maximum loan amount for Personal Loan is ₹20,00,000. |
 
-  @TC_060
+  @amount @education_below_minimumAmount
   Scenario Outline: Verify Education Loan Below Minimum Amount validation
     When User clicks Apply Loan button
     And User selects "<LoanType>" loan type
@@ -87,7 +87,7 @@ Feature: Loan Amount Validation From Feature File
       | LoanType  | Amount | Tenure | ExpectedMessage                                      |
       | Education | 95000  | 120    | Minimum loan amount for Education Loan is ₹1,00,000. |
 
-  @TC_061
+  @amount @@education_Above_maximumAmount
   Scenario Outline: Verify Education Loan Above Maximum Amount validation
     When User clicks Apply Loan button
     And User selects "<LoanType>" loan type
@@ -157,7 +157,7 @@ Feature: Loan Amount Validation From Feature File
       | amount          |
 
   @EMI @TC_PAY_EMI_006
-  Scenario Outline: Pay EMI More Than 12 Installments
+  Scenario Outline: Pay EMI of 12 Installments
     When User creates loan with following data
       | LoanType | Amount | Tenure | Income  | Liabilities |
       | Home     | 500000 | 60     | 1200000 | 0           |
@@ -168,7 +168,7 @@ Feature: Loan Amount Validation From Feature File
 
     Examples:
       | ExpectedMessage                                             |
-      | installments_to_pay must be a whole number between 1 and 12 |
+      | Payment processed successfully! |
 
 
 

@@ -13,14 +13,14 @@ public class MyLoanStepDefinition {
     public void user_logs_into_application_with_email_and_password(
             String email,
             String password
-    ) {
+    ) throws InterruptedException {
 
         driver =
                 Hooks.factory.getDriver();
 
         LoginPage loginPage =
                 new LoginPage(driver);
-
+        Thread.sleep(2000);
         loginPage.clickFirstLogin();
 
         loginPage.enterEmail(email);

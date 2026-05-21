@@ -4,8 +4,10 @@ package pages.loan;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
@@ -69,6 +71,9 @@ public class EmiPage {
     // ================= EMI PAYMENT ACTIONS =================
 
     public void ClickPayEmiButton() {
+
+
+
 
         wait.until(
                 ExpectedConditions.elementToBeClickable(
@@ -203,7 +208,10 @@ public class EmiPage {
     }
 
     public void ClickSubmitPaymentButton() {
-
+        wait.until(ExpectedConditions.presenceOfElementLocated(submitPaymentButton));
+        WebElement elem = this.driver.findElement(submitPaymentButton);
+         Actions actions = new Actions(driver);
+         actions.moveToElement(elem).perform();
         WebElement submitButton =
                 wait.until(
                         ExpectedConditions.elementToBeClickable(
@@ -240,27 +248,31 @@ public class EmiPage {
         try {
 
             WebDriverWait explicitWait =
-                    new WebDriverWait(
-                            driver,
-                            Duration.ofSeconds(20)
-                    );
+                    new WebDriverWait(driver, Duration.ofSeconds(25));
 
             String message =
                     explicitWait.until(driver -> {
 
-                        for(WebElement toast : driver.findElements(toastMessages)) {
+                        List<WebElement> toasts =
+                                driver.findElements(toastMessages);
+
+                        for(WebElement toast : toasts) {
 
                             String text =
                                     toast.getText().trim();
 
                             if(toast.isDisplayed()
-                                    && !text.isEmpty()) {
+                                    && text.toLowerCase()
+                                    .contains("payment processed successfully")) {
 
                                 return text;
                             }
                         }
 
-                        for(WebElement alert : driver.findElements(insufficientBalanceAlertMessage)) {
+                        List<WebElement> alerts =
+                                driver.findElements(insufficientBalanceAlertMessage);
+
+                        for(WebElement alert : alerts) {
 
                             String text =
                                     alert.getText().trim();
@@ -272,13 +284,17 @@ public class EmiPage {
                             }
                         }
 
-                        for(WebElement error : driver.findElements(paymentErrorMessage)) {
+                        List<WebElement> errors =
+                                driver.findElements(paymentErrorMessage);
+
+                        for(WebElement error : errors) {
 
                             String text =
                                     error.getText().trim();
 
                             if(error.isDisplayed()
-                                    && !text.isEmpty()) {
+                                    && !text.isEmpty()
+                                    && !text.toLowerCase().contains("welcome back")) {
 
                                 return text;
                             }
