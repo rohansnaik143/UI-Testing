@@ -17,7 +17,7 @@ import io.cucumber.testng.CucumberOptions;
         },
         monochrome = true,
         publish = false,
-       tags = "@home"
+       tags = "@education_decimal_Amount"
 )
 public class MyLoanTestRunner extends AbstractTestNGCucumberTests {
 }

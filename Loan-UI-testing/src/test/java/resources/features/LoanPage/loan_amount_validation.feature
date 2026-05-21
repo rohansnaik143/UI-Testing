@@ -3,8 +3,23 @@ Feature: Loan Amount Validation
   Background:
 
     Given User launches banking application
-    And User logs into application with email "rohansafenet123@gmail.com" and password "Rohan@123"
+    And User logs into application with email "rohansnaik2004@gmail.com" and password "$Naik@123"
     And User navigates to Loan page
+
+
+  @Applyloan_active-account
+  Scenario Outline: Apply loan with active account
+
+    When User clicks Apply Loan button
+    And User selects "<LoanType>" loan type
+    And User enters amount "<Amount>"
+    And User enters tenure "<Tenure>"
+    And User clicks Submit Loan button
+    Then Loan should be approved
+
+    Examples:
+      | TC_ID | LoanType | Amount  | Tenure |
+      | TC_39 | Personal | 5000000   | 60      |
 
 
 
@@ -39,7 +54,7 @@ Feature: Loan Amount Validation
 
 
 
-  @PersonalLoanAmountValidation
+  @PersonalL_zero_negative_amount
   Scenario Outline: Verify personal loan amount validations
 
     When User clicks Apply Loan button
@@ -102,7 +117,7 @@ Feature: Loan Amount Validation
 
 
 
-  @EducationLoanAmountValidation
+  @Education_min_max_Amount
   Scenario Outline: Verify education loan amount validations
 
     When User clicks Apply Loan button
@@ -119,7 +134,7 @@ Feature: Loan Amount Validation
 
 
 
-  @EducationLoanAmountValidation
+  @Education_zero_negative_Amount
   Scenario Outline: Verify education loan amount validations
 
     When User clicks Apply Loan button
@@ -163,7 +178,7 @@ Feature: Loan Amount Validation
       | TC_30 | Home | 20000000  | 360    |
 
 
-  @HomeLoanAmountValidation @loan
+  @Home-zero-negativeAmount
   Scenario Outline: Verify Home loan amount validations
 
     When User clicks Apply Loan button

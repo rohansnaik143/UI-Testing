@@ -364,17 +364,45 @@ public class LoanPage {
     }
     public void EnterLiabilities(String liabilities) {
 
-        wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        liabilitiesField
-                )
+        WebElement liabilitiesInput =
+                wait.until(
+                        ExpectedConditions.elementToBeClickable(
+                                liabilitiesField
+                        )
+                );
+
+        liabilitiesInput.click();
+
+        liabilitiesInput.sendKeys(Keys.CONTROL + "a");
+        liabilitiesInput.sendKeys(Keys.DELETE);
+
+        liabilitiesInput.sendKeys(liabilities);
+
+        String enteredValue =
+                liabilitiesInput.getAttribute("value");
+
+        if(!enteredValue.equals(liabilities)) {
+
+            System.out.println("Normal sendKeys failed. Using JavaScript.");
+
+            org.openqa.selenium.JavascriptExecutor js =
+                    (org.openqa.selenium.JavascriptExecutor) driver;
+
+            js.executeScript(
+                    "arguments[0].value=arguments[1];" +
+                            "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
+                            "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                    liabilitiesInput,
+                    liabilities
+            );
+        }
+
+        liabilitiesInput.sendKeys(Keys.TAB);
+
+        System.out.println(
+                "Liabilities Entered : "
+                        + liabilitiesInput.getAttribute("value")
         );
-
-        driver.findElement(liabilitiesField)
-                .clear();
-
-        driver.findElement(liabilitiesField)
-                .sendKeys(liabilities);
     }
     public String GetLiabilitiesValue() {
 
@@ -390,15 +418,57 @@ public class LoanPage {
     }
     public boolean IsLiabilityValidationDisplayed() {
 
-        wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        liabilitiesValidationMessage
-                )
+        try {
+
+            WebElement liabilityInput =
+                    wait.until(
+                            ExpectedConditions.visibilityOfElementLocated(
+                                    liabilitiesField
+                            )
+                    );
+
+            String validationMessage =
+                    liabilityInput.getAttribute("validationMessage");
+
+            System.out.println(
+                    "Liability Browser Validation Message : "
+                            + validationMessage
+            );
+
+            return validationMessage != null
+                    && validationMessage.contains(
+                    "Value must be greater than or equal to 0"
+            );
+
+        } catch(Exception e) {
+
+            System.out.println(
+                    "Liability validation not found : "
+                            + e.getMessage()
+            );
+
+            return false;
+        }
+    }
+
+    public String GetAutoPopulatedLiabilities() {
+
+        WebElement liabilitiesInput =
+                wait.until(
+                        ExpectedConditions.visibilityOfElementLocated(
+                                liabilitiesField
+                        )
+                );
+
+        String value =
+                liabilitiesInput.getAttribute("value");
+
+        System.out.println(
+                "Auto Populated Liabilities : "
+                        + value
         );
 
-        return driver.findElement(
-                liabilitiesValidationMessage
-        ).isDisplayed();
+        return value;
     }
     public void ClearLoanAmountField() {
 

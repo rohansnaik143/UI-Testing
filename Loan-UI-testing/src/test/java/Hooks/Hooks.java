@@ -26,10 +26,10 @@ public class Hooks {
         }
 
         DbCleanup.deleteLoansByEmail(
-                "rohansafenet123@gmail.com"
+                "rohansnaik2004@gmail.com"
         );
 
-//        factory.CloseDriver();
+        factory.CloseDriver();
         System.out.println("Browser Closed");
     }
 

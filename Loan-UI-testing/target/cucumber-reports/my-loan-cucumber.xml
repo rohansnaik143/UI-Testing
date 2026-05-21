@@ -1,3 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Cucumber" time="0.165" tests="0" skipped="0" failures="0" errors="0">
+<testsuite name="Cucumber" time="11.671" tests="1" skipped="0" failures="0" errors="0">
+<testcase classname="Loan Amount Validation From Feature File" name="Verify Education Loan Above decimal Amount validation - Example #1.1" time="11.518">
+<system-out><![CDATA[
+Given User launches banking application.....................................passed
+And User logs into application with email "rohansnaik2004@gmail.com" and password "$Naik@123".passed
+And User navigates to Loan page.............................................passed
+When User clicks Apply Loan button..........................................passed
+And User selects "Education" loan type......................................passed
+And User enters amount "200000.50"..........................................passed
+And User enters tenure "120"................................................passed
+And User clicks Submit Loan button..........................................passed
+Then "Please Enter a valid value." validation should display................passed
+]]></system-out>
+</testcase>
 </testsuite>

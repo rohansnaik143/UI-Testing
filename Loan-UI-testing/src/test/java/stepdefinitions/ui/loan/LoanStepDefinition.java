@@ -285,12 +285,9 @@ public class LoanStepDefinition {
         );
     }
     @And("User enters liability validation details with liabilities {string}")
-    public void user_enters_liability_validation_details_with_liabilities(
-            String liabilities
-    ) throws Exception {
+    public void user_enters_liability_validation_details_with_liabilities(String liabilities) {
 
         loanPage.EnterLiabilities(liabilities);
-        loanPage.ClickSubmitLoanButton();
     }
     @Then("Liabilities field should be auto-filled with {string}")
     public void liabilities_field_should_be_auto_filled_with(
@@ -313,6 +310,31 @@ public class LoanStepDefinition {
 
         Assert.assertTrue(
                 loanPage.IsLiabilityValidationDisplayed()
+        );
+    }
+
+    @Then("Liabilities field should be auto populated")
+    public void liabilities_field_should_be_auto_populated() {
+
+        String liabilities =
+                loanPage.GetAutoPopulatedLiabilities();
+
+        System.out.println(
+                "Fetched Liabilities : "
+                        + liabilities
+        );
+
+        Assert.assertFalse(
+                liabilities.isEmpty(),
+                "Liabilities field is empty"
+        );
+
+        double liabilityValue =
+                Double.parseDouble(liabilities);
+
+        Assert.assertTrue(
+                liabilityValue > 0,
+                "Liabilities not auto populated"
         );
     }
     @And("User selects {string} loan type")

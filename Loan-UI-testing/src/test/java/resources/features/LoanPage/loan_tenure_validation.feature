@@ -2,7 +2,7 @@ Feature: Loan Tenure Validation
 
   Background:
     Given User launches banking application
-    And User logs into application with email "rohansafenet123@gmail.com" and password "Rohan@123"
+    And User logs into application with email "rohansnaik2004@gmail.com" and password "$Naik@123"
     And User navigates to Loan page
 
 
